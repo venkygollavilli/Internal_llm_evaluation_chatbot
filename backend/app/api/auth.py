@@ -1,38 +1,43 @@
+"""
+Authentication Endpoints
+"""
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from datetime import datetime
 
-from app.database import get_db
+from app.api.deps import get_db
+from app.schemas.auth import LoginRequest, TokenResponse
 from app.models.user import User
-from app.schemas.auth import TokenResponse
 from app.core.security import verify_password, create_access_token
 
-
-router = APIRouter(prefix="/api/auth", tags=["Auth"])
+router = APIRouter()
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
-    db: Session = Depends(get_db),
-):
-    user = (
-        db.query(User)
-        .filter(User.username == form_data.username)
-        .first()
-    )
+def login(request: LoginRequest, db: Session = Depends(get_db)):
+    """
+    Authenticate user and return JWT token
+    """
+    # Find user by username
+    user = db.query(User).filter(User.username == request.username).first()
 
-    if not user or not verify_password(form_data.password, user.password_hash):
+    if not user or not verify_password(request.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password",
+            headers={"WWW-Authenticate": "Bearer"},
         )
 
-    access_token = create_access_token(
-        data={"sub": str(user.id), "role": user.role}
-    )
+    # Update last login
+    user.last_login = datetime.utcnow()
+    db.commit()
 
-    return {
-        "access_token": access_token,
-        "token_type": "bearer",
-    }
+    # Create access token (convert user.id to string for JWT 'sub' claim)
+    access_token = create_access_token(data={"sub": str(user.id)})
+
+    return TokenResponse(
+        access_token=access_token,
+        user_id=user.id,
+        username=user.username,
+        role=user.role
+    )
