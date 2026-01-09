@@ -27,6 +27,7 @@ class LLMModel(Base):
         server_default=func.now(),
         onupdate=func.now()
     )
+    provider = Column(String(50), nullable=False, default="azure")
 
     # Relationships
     sessions = relationship("Session", back_populates="model")

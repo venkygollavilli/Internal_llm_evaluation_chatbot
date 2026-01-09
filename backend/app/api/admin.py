@@ -75,6 +75,7 @@ def create_model(
         base_url=model_data.base_url,
         description=model_data.description,
         status=model_data.status,
+        provider=model_data.provider,
         max_tokens_limit=model_data.max_tokens_limit
     )
 

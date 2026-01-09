@@ -28,10 +28,9 @@ class Message(Base):
     role = Column(String(20), nullable=False)  # 'user' or 'assistant'
     content = Column(Text, nullable=False)
     sequence_number = Column(Integer, nullable=False)
-    response_metadata = Column("metadata", JSONB, nullable=True)
+    response_metadata = Column( JSONB, nullable=True)
     latency_ms = Column(Integer, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
-
     # Unique constraint for sequence within session
     __table_args__ = (
         UniqueConstraint(

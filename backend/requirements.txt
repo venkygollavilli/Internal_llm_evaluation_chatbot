@@ -20,6 +20,7 @@ python-multipart==0.0.6
 
 # LLM Integration
 openai==1.10.0
+groq==0.4.1
 
 # Environment
 python-dotenv==1.0.1

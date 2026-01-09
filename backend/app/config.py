@@ -18,7 +18,11 @@ class Settings(BaseSettings):
 
     # vLLM Configuration
     VLLM_API_KEY: str = "your-vllm-api-key"
-    USE_MOCK_LLM: bool = True 
+    USE_MOCK_LLM: bool = False  # Set to True to use mock responses
+    
+    # Groq Configuration (for testing until Azure vLLM is available)
+    GROQ_API_KEY: str | None = None
+
 
     # Server Configuration
     PORT: int = 8000

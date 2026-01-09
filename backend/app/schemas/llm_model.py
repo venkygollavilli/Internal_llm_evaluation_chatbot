@@ -13,6 +13,7 @@ class LLMModelCreate(BaseModel):
     base_url: str
     description: Optional[str] = None
     status: Literal["active", "taken_down"] = "active"
+    provider: Literal["groq", "azure", "mock"] = "azure"
     max_tokens_limit: int = 4096
 
 
@@ -22,7 +23,8 @@ class LLMModelResponse(BaseModel):
     name: str
     description: Optional[str] = None
     max_tokens_limit: int
-
+    provider: str = "azure"
+    
     class Config:
         from_attributes = True
 
@@ -35,6 +37,7 @@ class LLMModelAdminResponse(BaseModel):
     base_url: str
     description: Optional[str] = None
     status: str
+    provider: str
     max_tokens_limit: int
     created_at: datetime
     updated_at: datetime
