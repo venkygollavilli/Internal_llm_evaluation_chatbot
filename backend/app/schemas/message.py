@@ -1,7 +1,7 @@
 """
 Message Schemas
 """
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 from datetime import datetime
 
@@ -13,7 +13,19 @@ class FeedbackOut(BaseModel):
 
 
 class MessageCreate(BaseModel):
-    content: str
+    content: str = Field(
+        ...,
+        min_length=1,
+        max_length=10000,
+        description="Message content (1-10000 characters)"
+    )
+
+    @field_validator('content')
+    @classmethod
+    def validate_content(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError('Message content cannot be empty')
+        return v.strip()
 
 
 class MessageResponse(BaseModel):

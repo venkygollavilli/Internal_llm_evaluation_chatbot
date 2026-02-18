@@ -53,15 +53,16 @@ def create_feedback(
             detail="Not authorized to provide feedback for this message"
         )
 
-    # Check if feedback already exists
+    # Check if feedback already exists for this user and message
     existing = db.query(MessageFeedback).filter(
-        MessageFeedback.message_id == message_id
+        MessageFeedback.message_id == message_id,
+        MessageFeedback.user_id == current_user.id
     ).first()
 
     if existing:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Feedback already exists for this message"
+            detail="Feedback already exists for this message. Use update endpoint to modify."
         )
 
     # Create feedback

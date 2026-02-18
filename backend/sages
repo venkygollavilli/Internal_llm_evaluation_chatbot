@@ -1,0 +1,16 @@
+                   List of relations
+ Schema |          Name           |   Type   |  Owner   
+--------+-------------------------+----------+----------
+ public | alembic_version         | table    | llm_user
+ public | llm_models              | table    | llm_user
+ public | llm_models_id_seq       | sequence | llm_user
+ public | message_feedback        | table    | llm_user
+ public | message_feedback_id_seq | sequence | llm_user
+ public | messages                | table    | llm_user
+ public | messages_id_seq         | sequence | llm_user
+ public | sessions                | table    | llm_user
+ public | sessions_id_seq         | sequence | llm_user
+ public | users                   | table    | llm_user
+ public | users_id_seq            | sequence | llm_user
+(11 rows)
+

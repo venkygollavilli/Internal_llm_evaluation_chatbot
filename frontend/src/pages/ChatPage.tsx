@@ -1,12 +1,15 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
+import { useToast } from "../contexts/ToastContext";
 import { getMessages, sendMessage } from "../services/messageService";
 import { Message } from "../types/message";
 import ChatMessage from "../components/chat/ChatMessage";
 import MessageInput from "../components/chat/MessageInput";
+import SkeletonLoader from "../components/common/SkeletonLoader";
 
 const ChatPage = () => {
   const { sessionId } = useParams();
+  const { showError } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -24,13 +27,15 @@ const ChatPage = () => {
     try {
       const data = await getMessages(Number(sessionId));
       setMessages(data);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to load messages';
       console.error('Failed to load messages:', err);
-      setError(err.message || err.response?.data?.detail || 'Failed to load messages');
+      setError(errorMessage);
+      showError(errorMessage);
     } finally {
       setIsLoading(false);
     }
-  }, [sessionId]);
+  }, [sessionId, showError]);
 
   useEffect(() => {
     loadMessages();
@@ -48,9 +53,11 @@ const ChatPage = () => {
       await sendMessage(Number(sessionId), content);
       // Reload messages to get the response
       await loadMessages();
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to send message';
       console.error('Failed to send message:', err);
-      setError(err.message || err.response?.data?.detail || 'Failed to send message');
+      setError(errorMessage);
+      showError(errorMessage);
     } finally {
       setIsSending(false);
     }
@@ -58,8 +65,8 @@ const ChatPage = () => {
 
   if (isLoading) {
     return (
-      <div style={{ padding: '20px', textAlign: 'center' }}>
-        <p>Loading messages...</p>
+      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px' }}>
+        <SkeletonLoader height="80px" count={3} />
       </div>
     );
   }

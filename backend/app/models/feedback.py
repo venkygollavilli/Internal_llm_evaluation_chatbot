@@ -8,7 +8,8 @@ from sqlalchemy import (
     String,
     Text,
     DateTime,
-    ForeignKey
+    ForeignKey,
+    UniqueConstraint
 )
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
@@ -26,16 +27,22 @@ class MessageFeedback(Base):
         Integer,
         ForeignKey("messages.id"),
         nullable=False,
-        unique=True
+        index=True
     )
     user_id = Column(
         Integer,
         ForeignKey("users.id"),
-        nullable=False
+        nullable=False,
+        index=True
     )
     rating = Column(String(20), nullable=False)  # 'like' or 'dislike'
     comment = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    # Composite unique constraint: one feedback per user per message
+    __table_args__ = (
+        UniqueConstraint('message_id', 'user_id', name='uq_message_user_feedback'),
+    )
 
     # Relationships
     message = relationship("Message", back_populates="feedback")

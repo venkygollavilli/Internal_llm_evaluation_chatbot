@@ -43,10 +43,14 @@ npm install
 Create a `.env` file in the frontend root directory:
 
 ```env
-REACT_APP_API_URL=http://localhost:8000
+REACT_APP_API_URL=http://localhost:8001/api
+PORT=3001
 ```
 
-**Note**: Replace `http://localhost:8000` with your backend API URL in production.
+**Note**: 
+- Backend API URL changed to port 8001 (changed from 8000 to avoid conflict with sales demo portal)
+- Frontend port changed to 3001 (changed from default 3000/5173 to avoid conflicts)
+- The API URL should include `/api` suffix
 
 ## Available Scripts
 
@@ -56,7 +60,7 @@ REACT_APP_API_URL=http://localhost:8000
 npm start
 ```
 
-Runs the app in development mode at [http://localhost:3000](http://localhost:3000).  
+Runs the app in development mode at [http://localhost:3001](http://localhost:3001) (port changed to avoid conflicts).  
 The page reloads automatically when you make changes.
 
 ### Testing
@@ -97,12 +101,12 @@ src/
 
 ### Starting the Development Server
 
-1. Ensure the backend API is running (default: http://localhost:8000)
+1. Ensure the backend API is running (default: http://localhost:8001)
 2. Start the frontend:
 ```bash
-npm start
+PORT=3001 npm start
 ```
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+3. Open [http://localhost:3001](http://localhost:3001) in your browser
 
 ### API Integration
 

@@ -70,6 +70,38 @@ export const createUser = async (userData: CreateUserData) => {
   }
 };
 
+export const getUsers = async () => {
+  try {
+    const response = await api.get('/admin/users');
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      const errorMessage = error.response.data?.detail || error.response.data?.message || 'Failed to fetch users';
+      throw new AdminServiceError(errorMessage, error.response.status);
+    } else if (error.request) {
+      throw new AdminServiceError('Network error. Please check your connection.');
+    } else {
+      throw new AdminServiceError(error.message || 'An unexpected error occurred');
+    }
+  }
+};
+
+export const deleteUser = async (userId: number) => {
+  try {
+    const response = await api.delete(`/admin/users/${userId}`);
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      const errorMessage = error.response.data?.detail || error.response.data?.message || 'Failed to delete user';
+      throw new AdminServiceError(errorMessage, error.response.status);
+    } else if (error.request) {
+      throw new AdminServiceError('Network error. Please check your connection.');
+    } else {
+      throw new AdminServiceError(error.message || 'An unexpected error occurred');
+    }
+  }
+};
+
 export const createModel = async (modelData: CreateModelData) => {
   try {
     // Input validation

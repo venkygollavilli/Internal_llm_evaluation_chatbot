@@ -17,6 +17,11 @@ export interface Session {
   message_count?: number;
   model_id?: number;
   is_active?: boolean;
+  last_message?: {
+    content: string;
+    created_at: string;
+    role: "user" | "assistant";
+  };
 }
 
 export interface CreateSessionPayload {

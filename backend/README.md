@@ -204,8 +204,16 @@ ACCESS_TOKEN_EXPIRE_MINUTES=1440
 VLLM_API_KEY=your-vllm-api-key
 
 # Server Configuration
-PORT=8000
-CORS_ORIGINS=["http://localhost:3000"]
+PORT=8001
+CORS_ORIGINS=["http://localhost:3001"]
+
+# Database Connection Pooling (Optional - defaults provided)
+DB_POOL_SIZE=5
+DB_MAX_OVERFLOW=10
+DB_POOL_TIMEOUT=30
+
+# Environment (set to 'production' for production deployment)
+ENVIRONMENT=development
 ```
 
 ### Step 5: Initialize Database
@@ -232,13 +240,13 @@ python scripts/seed_models.py
 
 ### Step 8: Run the Server
 ```bash
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8001
 ```
 
 The API will be available at:
-- **API**: http://localhost:8000
-- **Interactive Docs**: http://localhost:8000/docs
-- **Alternative Docs**: http://localhost:8000/redoc
+- **API**: http://localhost:8001
+- **Interactive Docs**: http://localhost:8001/docs
+- **Alternative Docs**: http://localhost:8001/redoc
 
 ## ⚙️ Configuration
 
